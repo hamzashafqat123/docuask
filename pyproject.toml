@@ -1,0 +1,19 @@
+[project]
+name = "docuask"
+version = "1.0.0"
+description = "Ask questions about your PDFs and get answers that cite the exact page."
+requires-python = ">=3.12"
+authors = [{ name = "Hamza Shafqat" }]
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["SIM905"]  # the stopword list reads better as one string
