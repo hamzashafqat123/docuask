@@ -76,9 +76,7 @@ def upload_documents(
 
 @router.get("/documents", response_model=list[DocumentOut], tags=["documents"], summary="List documents")
 def list_documents(docs: DocumentServiceDep) -> list[DocumentOut]:
-    return [
-        DocumentOut.model_validate(doc).model_copy(update={"chunk_count": n}) for doc, n in docs.list()
-    ]
+    return [DocumentOut.model_validate(doc).model_copy(update={"chunk_count": n}) for doc, n in docs.list()]
 
 
 @router.delete(

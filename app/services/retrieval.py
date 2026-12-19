@@ -32,9 +32,7 @@ class Retriever(Protocol):
     def index(self, chunks: Sequence[ChunkRecord]) -> None:
         """Replace the indexed corpus."""
 
-    def search(
-        self, query: str, k: int = 5, document_ids: Iterable[int] | None = None
-    ) -> list[ScoredChunk]:
+    def search(self, query: str, k: int = 5, document_ids: Iterable[int] | None = None) -> list[ScoredChunk]:
         """Return up to k chunks with score > 0, best first."""
 
 
@@ -75,9 +73,7 @@ class BM25Retriever:
                 total += self.idf(term) * (f * (self.k1 + 1)) / (f + self.k1 * length_norm)
         return total
 
-    def search(
-        self, query: str, k: int = 5, document_ids: Iterable[int] | None = None
-    ) -> list[ScoredChunk]:
+    def search(self, query: str, k: int = 5, document_ids: Iterable[int] | None = None) -> list[ScoredChunk]:
         terms = list(dict.fromkeys(tokenize(query)))  # dedupe, keep order
         if not terms or not self._chunks:
             return []
@@ -85,8 +81,7 @@ class BM25Retriever:
         scored = [
             ScoredChunk(chunk, round(s, 4))
             for i, chunk in enumerate(self._chunks)
-            if (allowed is None or chunk.document_id in allowed)
-            and (s := self.score(terms, i)) > 0
+            if (allowed is None or chunk.document_id in allowed) and (s := self.score(terms, i)) > 0
         ]
         scored.sort(key=lambda sc: (-sc.score, sc.chunk.chunk_id))
         return scored[:k]
@@ -106,9 +101,7 @@ class IndexManager:
         with self._lock:
             self._stale = True
 
-    def search(
-        self, query: str, k: int = 5, document_ids: Iterable[int] | None = None
-    ) -> list[ScoredChunk]:
+    def search(self, query: str, k: int = 5, document_ids: Iterable[int] | None = None) -> list[ScoredChunk]:
         with self._lock:
             if self._stale:
                 self.retriever.index(self._loader())

@@ -47,9 +47,7 @@ class DocumentService:
 
         document = Document(name=name, page_count=len(pages), size_bytes=len(data))
         document.pages = [Page(number=n, text=t) for n, t in pages]
-        document.chunks = [
-            Chunk(page_number=c.page_number, position=c.position, text=c.text) for c in chunks
-        ]
+        document.chunks = [Chunk(page_number=c.page_number, position=c.position, text=c.text) for c in chunks]
         self.session.add(document)
         self.session.commit()
         self.index.invalidate()
@@ -57,9 +55,7 @@ class DocumentService:
 
     def list(self) -> list[tuple[Document, int]]:
         counts = (
-            select(Chunk.document_id, func.count(Chunk.id).label("n"))
-            .group_by(Chunk.document_id)
-            .subquery()
+            select(Chunk.document_id, func.count(Chunk.id).label("n")).group_by(Chunk.document_id).subquery()
         )
         rows = self.session.execute(
             select(Document, func.coalesce(counts.c.n, 0))

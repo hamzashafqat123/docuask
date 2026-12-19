@@ -1,7 +1,7 @@
 """Seed command: writes the sample PDFs to sample_docs/ and indexes them.
 
-    python -m app.seed            # add samples that are not indexed yet
-    python -m app.seed --reset    # delete all documents first
+python -m app.seed            # add samples that are not indexed yet
+python -m app.seed --reset    # delete all documents first
 """
 
 from __future__ import annotations

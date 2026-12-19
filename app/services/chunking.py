@@ -35,9 +35,7 @@ def chunk_page(text: str, page_number: int, chunk_size: int = 120, overlap: int 
     return chunks
 
 
-def chunk_pages(
-    pages: list[tuple[int, str]], chunk_size: int = 120, overlap: int = 30
-) -> list[TextChunk]:
+def chunk_pages(pages: list[tuple[int, str]], chunk_size: int = 120, overlap: int = 30) -> list[TextChunk]:
     """Chunk a list of (page_number, text) pairs."""
     result: list[TextChunk] = []
     for page_number, text in pages:

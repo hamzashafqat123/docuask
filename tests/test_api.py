@@ -41,8 +41,10 @@ def test_upload_list_and_delete(client, handbook_pdf):
 def test_upload_multiple_files_in_one_request(client, handbook_pdf, expenses_pdf):
     res = client.post(
         "/api/documents",
-        files=[("files", ("a.pdf", handbook_pdf, "application/pdf")),
-               ("files", ("b.pdf", expenses_pdf, "application/pdf"))],
+        files=[
+            ("files", ("a.pdf", handbook_pdf, "application/pdf")),
+            ("files", ("b.pdf", expenses_pdf, "application/pdf")),
+        ],
     )
     assert res.status_code == 201
     assert [d["name"] for d in res.json()] == ["a.pdf", "b.pdf"]
@@ -88,6 +90,7 @@ def test_question_not_in_documents(client, handbook_pdf):
 
 
 # ---- validation and error format ------------------------------------------------------
+
 
 def assert_problem(res, status):
     assert res.status_code == status
@@ -141,6 +144,7 @@ def test_unknown_route_uses_problem_json(client):
 
 
 # ---- the LLM answerer wired through the API (mocked client) ---------------------------
+
 
 def test_ask_with_mocked_llm_answerer(settings, handbook_pdf):
     fake = MagicMock()

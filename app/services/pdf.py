@@ -41,8 +41,7 @@ def extract_pages(data: bytes) -> list[tuple[int, str]]:
         if reader.is_encrypted:
             raise InvalidDocumentError("Encrypted PDFs are not supported.")
         pages = [
-            (i, _clean_page_text(page.extract_text() or ""))
-            for i, page in enumerate(reader.pages, start=1)
+            (i, _clean_page_text(page.extract_text() or "")) for i, page in enumerate(reader.pages, start=1)
         ]
     except InvalidDocumentError:
         raise

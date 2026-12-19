@@ -21,12 +21,8 @@ class Settings:
             "DATABASE_URL", f"sqlite:///{(BASE_DIR / 'data' / 'docuask.db').as_posix()}"
         )
     )
-    anthropic_api_key: str | None = field(
-        default_factory=lambda: os.getenv("ANTHROPIC_API_KEY") or None
-    )
-    anthropic_model: str = field(
-        default_factory=lambda: os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
-    )
+    anthropic_api_key: str | None = field(default_factory=lambda: os.getenv("ANTHROPIC_API_KEY") or None)
+    anthropic_model: str = field(default_factory=lambda: os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5"))
     # "auto" uses the LLM when a key is set, "extractive" forces the offline answerer.
     answerer: str = field(default_factory=lambda: os.getenv("DOCUASK_ANSWERER", "auto"))
     chunk_size: int = field(default_factory=lambda: _int_env("DOCUASK_CHUNK_SIZE", 120))

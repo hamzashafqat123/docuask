@@ -15,13 +15,20 @@ def scored(i, text, doc=1, page=1, score=1.0, name=None):
 
 
 RESULTS = [
-    scored(1, "Parental leave is 16 weeks at full pay. Sick leave is 10 days.", doc=1, page=2, score=3.0,
-           name="handbook.pdf"),
+    scored(
+        1,
+        "Parental leave is 16 weeks at full pay. Sick leave is 10 days.",
+        doc=1,
+        page=2,
+        score=3.0,
+        name="handbook.pdf",
+    ),
     scored(2, "Hotels are covered up to 180 dollars per night.", doc=2, page=4, score=1.0, name="travel.pdf"),
 ]
 
 
 # ---- extractive answerer -------------------------------------------------------------
+
 
 def test_extractive_answer_quotes_the_best_sentence_with_correct_citation():
     answer = ExtractiveAnswerer().answer("How long is parental leave?", RESULTS)
@@ -56,6 +63,7 @@ def test_extractive_without_results_says_not_found():
 
 
 # ---- LLM answerer (the Anthropic client is always mocked) ----------------------------
+
 
 def fake_response(text, stop_reason="end_turn"):
     return SimpleNamespace(content=[SimpleNamespace(type="text", text=text)], stop_reason=stop_reason)
